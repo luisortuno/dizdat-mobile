@@ -12,10 +12,20 @@ export function generateAlias(random: () => number = Math.random): Alias {
   const pick = <T,>(list: readonly T[]) => list[Math.floor(random() * list.length)];
   const adjective = pick(ADJECTIVES);
   const animal = pick(ANIMALS);
-  const number = 10 + Math.floor(random() * 90);
+  const number = 100 + Math.floor(random() * 900);
   return {
     name: `${adjective} ${animal} ${number}`,
     initials: `${adjective[0]}${animal[0]}`,
     color: pick(AVATAR_COLORS),
   };
+}
+
+/** "Lime Fox 42" → "LF". */
+export function initialsOf(name: string): string {
+  return name
+    .split(' ')
+    .filter((part) => /^[A-Za-z]/.test(part))
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
 }

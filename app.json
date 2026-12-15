@@ -42,7 +42,8 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "scheme": "dizdat",
     "backgroundColor": "#F6F6F8",

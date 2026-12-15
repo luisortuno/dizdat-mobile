@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -15,20 +15,30 @@ import { colors, fonts, radius, TOUCH } from '@/theme';
 const t = strings.welcome;
 
 export default function Welcome() {
-  const { alias, rerollAlias, completeOnboarding } = useSession();
+  const { alias, rerollAlias, createAccount } = useSession();
   const [year, setYear] = useState('');
   const [month, setMonth] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const ready = year.length === 4 && month.length > 0;
 
-  const onStart = () => {
+  const onStart = async () => {
     const result = checkAge(Number(year), Number(month));
     if (result === 'invalid') return setError(t.invalidDate);
     if (result === 'too_young') return setError(t.tooYoung);
     // Only the yes/no result is kept (is13plus). The date is discarded here.
-    completeOnboarding();
-    router.replace('/(tabs)');
+    setYear('');
+    setMonth('');
+    setBusy(true);
+    try {
+      await createAccount();
+      router.replace('/(tabs)');
+    } catch {
+      setError(t.createFailed);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -76,7 +86,17 @@ export default function Welcome() {
           </View>
 
           <View style={{ flex: 1 }} />
-          <PrimaryButton label={t.start} onPress={onStart} disabled={!ready} />
+          {busy ? (
+            <View style={{ height: 58, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10 }}>
+              <ActivityIndicator color={colors.accent} />
+              <AppText>{t.creating}</AppText>
+            </View>
+          ) : (
+            <PrimaryButton label={t.start} onPress={onStart} disabled={!ready} />
+          )}
+          <Pressable accessibilityRole="link" onPress={() => router.push('/recover')} style={{ minHeight: TOUCH, justifyContent: 'center' }}>
+            <AppText style={{ textAlign: 'center', fontFamily: fonts.semibold, color: colors.accentInk }}>{t.haveCode}</AppText>
+          </Pressable>
           <AppText variant="caption" style={{ textAlign: 'center' }}>
             {t.legalPrefix} <AppText variant="caption" style={{ textDecorationLine: 'underline' }}>{t.terms}</AppText> {t.and}{' '}
             <AppText variant="caption" style={{ textDecorationLine: 'underline' }}>{t.privacy}</AppText>

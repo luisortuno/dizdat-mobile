@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -42,7 +43,7 @@ export default function Profile() {
         </View>
 
         <View style={{ backgroundColor: colors.surface, borderRadius: radius.md, paddingHorizontal: 14 }}>
-          <Row label={t.recoveryCode} value={t.see} />
+          <Row label={t.recoveryCode} value={t.see} onPress={() => router.push('/recovery-code')} />
           <Row label={t.language} value={languageName} divider />
           <Row label={t.blocked} value={String(s.blocked)} divider />
           <Row label={t.legal} divider />
@@ -62,10 +63,11 @@ function Tile({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Row({ label, value, divider, danger }: { label: string; value?: string; divider?: boolean; danger?: boolean }) {
+function Row({ label, value, divider, danger, onPress }: { label: string; value?: string; divider?: boolean; danger?: boolean; onPress?: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
+      onPress={onPress}
       style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 48, borderTopWidth: divider ? 1 : 0, borderTopColor: colors.subtle }}>
       <AppText style={{ color: danger ? colors.danger : colors.ink, fontFamily: danger ? fonts.semibold : fonts.regular }}>{label}</AppText>
       {value ? <AppText style={{ fontSize: 13, color: colors.muted }}>{value}</AppText> : null}

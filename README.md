@@ -20,7 +20,12 @@ Código de la app Android de DizDat (Expo SDK 58 + React Native 0.88 + TypeScrip
 - El código vive en GitHub (repositorio privado) y en `C:\dev\dizdat-mobile`, fuera de OneDrive.
 
 ## Estado
-Hito 1 (base del proyecto): pantallas del mockup con datos de ejemplo, sin backend.
+Hito 2: servidor AWS Amplify Gen 2 (carpeta `amplify/`) con cuenta anónima, 8 tablas
+y reglas de acceso. La app crea la cuenta con un código de recuperación y la
+recupera con él. Sin servidor conectado, la app funciona en modo demo.
+Para conectarlo: [docs/conectar-aws.md](docs/conectar-aws.md).
+
+Hito 1 (base del proyecto): pantallas del mockup con datos de ejemplo.
 Bienvenida con edad neutral y alias, Inicio con voto YES/NO, resultado provisional,
 Crear publicación con asistente de pregunta, Actividad y Perfil. Español e inglés
 según el idioma del teléfono.
@@ -49,5 +54,6 @@ Si Expo Go dice que no es compatible con SDK 58, se crea una development build c
 - `src/components/` piezas de interfaz; `src/theme/` colores y tipografías del mockup.
 - `src/i18n/` textos en español e inglés. YES y NO no se traducen.
 - `src/lib/` reglas puras: edad, alias, asistente de pregunta, resultado del voto.
-- `src/data/mock.ts` datos de ejemplo (se sustituyen por Amplify en el hito 2).
+- `src/data/mock.ts` datos de ejemplo de publicaciones (se sustituyen en el hito 3).
+- `amplify/` servidor: `auth/` (cuenta anónima), `data/resource.ts` (tablas y permisos).
 - `docs/` documentación del producto.

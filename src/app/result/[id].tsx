@@ -7,12 +7,14 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { POLLS, PROFILE_STATS } from '@/data/mock';
 import { fmt, strings } from '@/i18n';
 import { outcomeFor, percentages, type Choice } from '@/lib/game';
+import { useSession } from '@/state/session';
 import { colors, fonts, radius } from '@/theme';
 
 const t = strings.result;
 
 export default function Result() {
   const { id, choice: rawChoice } = useLocalSearchParams<{ id: string; choice: string }>();
+  const { votes } = useSession();
   const poll = POLLS.find((p) => p.id === id);
   const choice: Choice = rawChoice === 'NO' ? 'NO' : 'YES';
   if (!poll) return null;
@@ -77,7 +79,11 @@ export default function Result() {
         </View>
 
         <View style={{ flex: 1 }} />
-        <PrimaryButton label={t.next} onPress={() => router.back()} />
+        <PrimaryButton
+          label={t.next}
+          // After the 5th vote, show the recovery code once (proposal, phase 1).
+          onPress={() => (Object.keys(votes).length === 5 ? router.replace('/recovery-code') : router.back())}
+        />
       </ScrollView>
     </SafeAreaView>
   );
