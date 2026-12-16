@@ -23,7 +23,7 @@ Código de la app Android de DizDat (Expo SDK 58 + React Native 0.88 + TypeScrip
 Hito 2: servidor AWS Amplify Gen 2 (carpeta `amplify/`) con cuenta anónima, 8 tablas
 y reglas de acceso. La app crea la cuenta con un código de recuperación y la
 recupera con él. Sin servidor conectado, la app funciona en modo demo.
-Para conectarlo: [docs/conectar-aws.md](docs/conectar-aws.md).
+Para conectarlo: [docs/conectar-aws.md](docs/conectar-aws.md). Para probarlo en el móvil: [docs/probar-en-movil.md](docs/probar-en-movil.md).
 
 Hito 1 (base del proyecto): pantallas del mockup con datos de ejemplo.
 Bienvenida con edad neutral y alias, Inicio con voto YES/NO, resultado provisional,
