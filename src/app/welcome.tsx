@@ -34,8 +34,9 @@ export default function Welcome() {
     try {
       await createAccount();
       router.replace('/(tabs)');
-    } catch {
-      setError(t.createFailed);
+    } catch (e) {
+      // In development builds, show the technical reason to speed up fixes.
+      setError(__DEV__ ? `${t.createFailed}\n(${e instanceof Error ? e.message : String(e)})` : t.createFailed);
     } finally {
       setBusy(false);
     }

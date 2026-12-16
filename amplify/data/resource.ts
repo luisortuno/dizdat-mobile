@@ -6,8 +6,8 @@ import { a, defineData, type ClientSchema } from '@aws-amplify/backend';
  *   so "post without alias" stays anonymous. Public names are copied into
  *   authorAlias/authorColor when the author chooses to show them.
  * - Votes are private: only their owner can read them.
- * - Scores, streaks and alerts are written by server functions (milestone 4),
- *   never by the app.
+ * - Scores, streaks and alerts live in UserStats, written only by server
+ *   functions (milestone 4), never by the app.
  */
 const schema = a.schema({
   Category: a.enum(['FASHION', 'FOOD', 'SHOPPING', 'TRAVEL', 'DESIGN', 'LIFE']),
@@ -19,21 +19,28 @@ const schema = a.schema({
   ReportStatus: a.enum(['OPEN', 'RESOLVED', 'DISMISSED']),
   ScoreEventType: a.enum(['MATCH', 'MINORITY', 'SPLIT', 'COMEBACK', 'STREAK_RESET', 'NO_RESULT']),
 
+  // Public profile. The app creates it with id = the user's Cognito sub.
   User: a
     .model({
-      owner: a.string().authorization((allow) => [allow.owner().to(['read', 'delete'])]),
       alias: a.string().required(),
       avatarColor: a.string().required(),
       is13plus: a.boolean().required(),
-      trendScore: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
-      currentStreak: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
-      bestStreak: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
-      alerts: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
-      comebackCount: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
-      totalVotes: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
-      majorityPicks: a.integer().default(0).authorization((allow) => [allow.authenticated().to(['read'])]),
     })
-    .authorization((allow) => [allow.owner().to(['create', 'read', 'update', 'delete']), allow.authenticated().to(['read'])]),
+    .authorization((allow) => [allow.owner(), allow.authenticated().to(['read'])]),
+
+  // Game totals, id = the user's sub. Written only by server functions
+  // (milestone 4), so nobody can edit their own score.
+  UserStats: a
+    .model({
+      trendScore: a.integer(),
+      currentStreak: a.integer(),
+      bestStreak: a.integer(),
+      alerts: a.integer(),
+      comebackCount: a.integer(),
+      totalVotes: a.integer(),
+      majorityPicks: a.integer(),
+    })
+    .authorization((allow) => [allow.authenticated().to(['read']), allow.group('ADMINS')]),
 
   Installation: a
     .model({
