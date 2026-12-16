@@ -49,6 +49,12 @@
     "backgroundColor": "#F6F6F8",
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "luis_ortuno",
+    "extra": {
+      "eas": {
+        "projectId": "a4a3d068-cfd2-4990-8a47-7165e852dc5e"
+      }
     }
   }
 }
