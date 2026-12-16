@@ -21,6 +21,7 @@ const schema = a.schema({
 
   User: a
     .model({
+      owner: a.string().authorization((allow) => [allow.owner().to(['read', 'delete'])]),
       alias: a.string().required(),
       avatarColor: a.string().required(),
       is13plus: a.boolean().required(),
@@ -96,6 +97,7 @@ const schema = a.schema({
 
   Block: a
     .model({
+      owner: a.string().authorization((allow) => [allow.owner().to(['read', 'delete'])]),
       blockedPollOrUserId: a.id().required(),
     })
     .authorization((allow) => [allow.owner()]),

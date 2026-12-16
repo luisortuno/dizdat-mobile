@@ -9,6 +9,8 @@ const backend = defineBackend({ auth, data });
 // messages and self-service recovery by email. Recovery is the 12-char code.
 const { cfnUserPool } = backend.auth.resources.cfnResources;
 cfnUserPool.autoVerifiedAttributes = [];
+// Cognito requires this list to be a subset of autoVerifiedAttributes.
+cfnUserPool.userAttributeUpdateSettings = { attributesRequireVerificationBeforeUpdate: [] };
 cfnUserPool.accountRecoverySetting = {
   recoveryMechanisms: [{ name: 'admin_only', priority: 1 }],
 };
